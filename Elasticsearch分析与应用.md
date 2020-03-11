@@ -1,5 +1,3 @@
-[TOC]
-
 
 
 # 一、分布式搜索引擎ElasticSearch基础
