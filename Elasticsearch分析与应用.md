@@ -1,10 +1,4 @@
----
-layout: post
-title: "ElasticSearch 介绍、分析、实战"
-categories: misc
----
-
-
+[TOC]
 
 
 
@@ -214,7 +208,7 @@ nohup ./kibana & #后台启动
 
 ## 6. 索引创建的基本操作
 
-![image-20200215214513868](/assets/es/image-20200215214513868.png)
+![image-20200215214513868](./assets/es/image-20200215214513868.png)
 
 创建了5个分片，每个分片1个备份jiedian
 
@@ -1217,7 +1211,7 @@ GET /index_customer/_search
 
 看elasticsearch里安装成功的插件
 
-![image-20200219203725366](/assets/es/image-20200219203725366.png)
+![image-20200219203725366](./assets/es/image-20200219203725366.png)
 
 ## 2. Elasticsearch深度分页问题分析与解决
 
@@ -1466,7 +1460,7 @@ POST /index_customer/_doc/_bulk
 - 主分片挂了，还有副本分片来进行数据访问
 - 所以单机的时候，副本分片不会制定机器
 
-![image-20200219223432903](/assets/es/image-20200219223432903.png)
+![image-20200219223432903](./assets/es/image-20200219223432903.png)
 
 ### 4.1. ES集群搭建
 
@@ -1492,7 +1486,7 @@ discovery.seed_hosts: ["192.168.0.146", "192.168.0.147", "192.168.0.148"]
 cluster.initial_master_nodes: ["es-node-1"]
 ```
 
-![image-20200219230127642](/assets/es/image-20200219230127642.png)
+![image-20200219230127642](./assets/es/image-20200219230127642.png)
 
 星：代表主节点
 
@@ -1509,7 +1503,7 @@ network.publish_host: localhost
 
 ### 4.2. ES集群节点宕机测试
 
-![image-20200219230903697](/assets/es/image-20200219230903697.png)
+![image-20200219230903697](./assets/es/image-20200219230903697.png)
 
 
 
@@ -1529,7 +1523,7 @@ Index：是我们数据的一个逻辑集合，他拥有数据的结构，以及
 
 Shard：物理分片，进行数据的实际物理存储和管理的地方（主分片数不能修改，但副本分片可以增加）
 
-![image-20200220201623593](/assets/es/image-20200220201623593.png)
+![image-20200220201623593](./assets/es/image-20200220201623593.png)
 
 当原来的Master因为网络问题无法和其他slave链接，就出现了其他slave选举出新的master的情况
 
@@ -1550,7 +1544,7 @@ master主节点应该要经过多个有资格成为master（node.master=true）�
 
 ### 2.1. 文档的写原理
 
-![image-20200220203755592](/assets/es/image-20200220203755592.png)
+![image-20200220203755592](./assets/es/image-20200220203755592.png)
 
 - 客户端连接的时候，首先要连接一个协调节点controller node
 - 协调节点会根据客户端写入的数据来hash判断是写入P0还是P1，P2，只要主分片才能写入数据
@@ -1609,23 +1603,23 @@ PUT /index_test/_settings
 
 集群所有Node都启动的状态
 
-![image-20200220211206482](/assets/es/image-20200220211206482.png)
+![image-20200220211206482](./assets/es/image-20200220211206482.png)
 
 我要kill掉es-node-1，es-node-2和es-node-3上的副本分片就升级为主分片
 
-![image-20200220211350285](/assets/es/image-20200220211350285.png)
+![image-20200220211350285](./assets/es/image-20200220211350285.png)
 
 过了一会，刚升级的主分片复制出副本分片
 
-![image-20200220211603183](/assets/es/image-20200220211603183.png)
+![image-20200220211603183](./assets/es/image-20200220211603183.png)
 
 启动刚刚kill掉的es-node-1，数据还没有复制过来
 
-![image-20200220212202600](/assets/es/image-20200220212202600.png)
+![image-20200220212202600](./assets/es/image-20200220212202600.png)
 
 过了一会数据进行了移动，通过9300内部通信端口进行数据的传输的
 
-![image-20200220212232618](/assets/es/image-20200220212232618.png)
+![image-20200220212232618](./assets/es/image-20200220212232618.png)
 
 ## 5. search template使用
 
@@ -3149,5 +3143,5 @@ nohup ./logstash -f /usr/local/logstash/logstash-7.5.2/sync/logstash-db-product-
 
 ## 3. 整体看一下Elasticsearch都学习了哪些内容
 
-![image-20200223214021162](/assets/es/Elasticsearch.jpg)
+![image-20200223214021162](./assets/es/Elasticsearch.jpg)
 
