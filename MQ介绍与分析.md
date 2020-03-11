@@ -1,8 +1,4 @@
----
-layout: post
-title: "分布式消息队列架构设计分析"
-categories: misc
----
+
 
 # 分布式消息队列架构设计分析
 
@@ -23,15 +19,15 @@ ActiveMQ、RabbitMQ、RocketMQ、zeroMQ、kafka
 
     - 串行处理
 
-      ![image-20200223214021162](/assets/mq/image-20200223214021162.png)
+      ![image-20200223214021162](./assets/mq/image-20200223214021162.png)
 
     - 并行处理
 
-      ![image-20200223214157255](/assets/mq/image-20200223214157255.png)
+      ![image-20200223214157255](./assets/mq/image-20200223214157255.png)
 
     消息队列解决这个问题
 
-    ![image-20200223214654381](/assets/mq/image-20200223214654381.png)
+    ![image-20200223214654381](./assets/mq/image-20200223214654381.png)
 
 - 服务解耦
 
@@ -66,7 +62,7 @@ ActiveMQ、RabbitMQ、RocketMQ、zeroMQ、kafka
   - 将短暂一段时间的业务挤压在后面非业务高峰期逐步执行完，就是削峰填谷的过程
   - **场景说明：秒杀**
 
-  ![image-20200223221111620](/assets/mq/image-20200223221111620.png)
+  ![image-20200223221111620](./assets/mq/image-20200223221111620.png)
 
 - 消息通讯
 
@@ -156,7 +152,7 @@ JMS规范（Java Message Service），JMS只是接口，没有给予实现
 
 **Master-Slave：主备模式**
 
-![image-20200223225540256](/assets/mq/image-20200223225540256.png)
+![image-20200223225540256](./assets/mq/image-20200223225540256.png)
 
 zookeeper的作用就是当master宕机，进行及时切换到slave
 
@@ -164,7 +160,7 @@ zookeeper的作用就是当master宕机，进行及时切换到slave
 
 **Netword**
 
-![image-20200223230132423](/assets/mq/image-20200223230132423.png)
+![image-20200223230132423](./assets/mq/image-20200223230132423.png)
 
 - 这种方案要有两套或多套Master-Slave集群进行搭建
 - 多套集群直接相关交叉配置
@@ -180,7 +176,7 @@ zookeeper的作用就是当master宕机，进行及时切换到slave
 
   RabbitMQ的主备复制是通过自己内部的机制来进行
 
-  ![image-20200226201008570](/assets/mq/image-20200226201008570.png)
+  ![image-20200226201008570](./assets/mq/image-20200226201008570.png)
 
 - 远程模式
 
@@ -198,7 +194,7 @@ zookeeper的作用就是当master宕机，进行及时切换到slave
 
   keepalived：就支持VRRP的一个心跳检测工具
 
-  ![image-20200226202329618](/assets/mq/image-20200226202329618.png)
+  ![image-20200226202329618](./assets/mq/image-20200226202329618.png)
 
   镜像队列集群的缺陷是无法进行横向扩容，因为每个节点都是一个完整的互相复制的节点，并且镜像节点过多会使MQ负担增加，一个数据写入后复制到多个节点会使吞吐量下降
 
@@ -208,7 +204,7 @@ zookeeper的作用就是当master宕机，进行及时切换到slave
 
   LBS：负载均衡服务（Nginx、HAProxy、Lvs、SLB）
 
-  ![image-20200226203035175](/assets/mq/image-20200226203035175.png)
+  ![image-20200226203035175](./assets/mq/image-20200226203035175.png)
 
   Federation：在消息队列之间提供信息传输的高性能插件，使用AMQP协议，可以支持连接双方的不同版本
 
@@ -257,17 +253,17 @@ zookeeper的作用就是当master宕机，进行及时切换到slave
 - 如果要从磁盘中读取1.txt，OS不是直接到磁盘而是到PageCache，如果PageCache里有就拿走了，如果没有就向磁盘发出请求，通过I/O获取数据，获取数据后先放入PageCache然后再给需要的请求
 - 写入数据的时候先判单PageCache里有没有，没有先写入PageCache，然后OS将PageCache的数据刷到磁盘中（MySQL-Redis，先写MySQL后写Redis）
 
-![image-20200226210526155](/assets/mq/image-20200226210526155.png)
+![image-20200226210526155](./assets/mq/image-20200226210526155.png)
 
 **ZeroCopy**
 
-![image-20200226210723268](/assets/mq/image-20200226210723268.png)
+![image-20200226210723268](./assets/mq/image-20200226210723268.png)
 
 零拷贝其实就是将磁盘文件主机copy到内存中传输给socket而省去中间在磁盘内存中来回拷贝复制的过程，降低了上下文切换的过程，大大提高了应用程序的性能
 
 **Kafka的集群模式**
 
-![image-20200226211112560](/assets/mq/image-20200226211112560.png)
+![image-20200226211112560](./assets/mq/image-20200226211112560.png)
 
 - 通过zookeeper来实现集群的配置
 - 大部分都是内存级别的副本复制，磁盘是异步做的一个备份

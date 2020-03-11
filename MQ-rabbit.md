@@ -1,8 +1,4 @@
----
-layout: post
-title: "RabbitMQ分析与实战"
-categories: misc
----
+
 
 #  RabbitMQ实战
 
@@ -16,7 +12,7 @@ categories: misc
 
 **AMQP协议各核心部件之间的关系**
 
-![image-20200226211731783](/assets/rabbit/image-20200226211731783.png)
+![image-20200226211731783](./assets/rabbit/image-20200226211731783.png)
 
 - 消息的生产者把消息投递到server上，经过virtual host到Exchage就可以了
 - 消费者只需要和Message Queue进行监听和绑定即可，这就实现了消费者和生产者的解耦
@@ -40,7 +36,7 @@ categories: misc
 
 **RabbitMQ消息的流转**
 
-![image-20200226213136346](/assets/rabbit/image-20200226213136346.png)
+![image-20200226213136346](./assets/rabbit/image-20200226213136346.png)
 
 ## 2. RabbitMQ服务搭建使用
 
@@ -207,7 +203,7 @@ public class OrderSender {
 
 **这个时候还不能发送消息，因为还没有创建exchange，可以在控制台创建exchange**
 
-![image-20200226222921963](/assets/rabbit/image-20200226222921963.png)
+![image-20200226222921963](./assets/rabbit/image-20200226222921963.png)
 
 - type是exchage的routingkey的绑定类型
 - Durability：消息是否持久化
@@ -217,13 +213,13 @@ public class OrderSender {
 
 **创建消息队列**
 
-![image-20200226223502985](/assets/rabbit/image-20200226223502985.png)
+![image-20200226223502985](./assets/rabbit/image-20200226223502985.png)
 
 **在exchange里创建Binding并输入routingkey**
 
 - 这里的routingkey就是我们的一个接收规则
 
-![image-20200226223802830](/assets/rabbit/image-20200226223802830.png)
+![image-20200226223802830](./assets/rabbit/image-20200226223802830.png)
 
 这个时候再启动消息的发送MQ就能接收到消息了
 
@@ -259,7 +255,7 @@ class RmqProviderApplicationTests {
 
 
 
-![image-20200226224105217](/assets/rabbit/image-20200226224105217.png)
+![image-20200226224105217](./assets/rabbit/image-20200226224105217.png)
 
 ### 3.3. 接收方的设置
 
@@ -399,7 +395,7 @@ public class OrderReceiver {
   - x-max-length ：消息队列存放消息的总消息数，如果超过会挤掉最早的那个数据
   - x-max-length-bytes ：消息队列的最大容量，新消息过来如果容量不够会删除最早的消息，如果还不够，再删一条次最早的消息
 
-![image-20200227211435279](/assets/rabbit/image-20200227211435279.png)
+![image-20200227211435279](./assets/rabbit/image-20200227211435279.png)
 
 - 如果我只想某个消息按时间过期，那么就不能使用消息队列的TTL，就要对消息本身进行TTL
   - 在发送端进行消息过期设置
@@ -457,7 +453,7 @@ public class OrderSender {
 
 死信队列的另一功能就是延迟消息
 
-![image-20200227215255475](/assets/rabbit/image-20200227215255475.png)
+![image-20200227215255475](./assets/rabbit/image-20200227215255475.png)
 
 x-dead-letter-exchange ：这个参数就是指定死信队列的Exchange的名字，这个Exchange就是一个普通的Exchange，需要手工创建
 
@@ -469,7 +465,7 @@ x-dead-letter-routing-key ：这个参数就是指定死信队列的Routingkey�
 
 我们再来看一下镜像集群的结构
 
-![image-20200227220628733](/assets/rabbit/image-20200227220628733.png)
+![image-20200227220628733](./assets/rabbit/image-20200227220628733.png)
 
 所有的RabbitMQ都是平行结构，在搭建的过程中有一个加入主机的概念
 
@@ -518,7 +514,7 @@ rabbitmqctl set_policy ha-all "^" '{"ha-mode":"all"}'
 
 **将节点设置成内存模式**
 
-![image-20200227224952648](/assets/rabbit/image-20200227224952648.png)
+![image-20200227224952648](./assets/rabbit/image-20200227224952648.png)
 
 ```shell
 # 可以停掉服务后进行修稿
@@ -740,7 +736,7 @@ cd /usr/local/haproxy/sbin
 
 ## 12. 使用Federation跨机房多活集群模式
 
-![image-20200229212445353](/assets/rabbit/image-20200229212445353.png)
+![image-20200229212445353](./assets/rabbit/image-20200229212445353.png)
 
 ```shell
 # 首先准备两个非集群节点
@@ -754,7 +750,7 @@ rabbitmq-plugins enable rabbitmq_federation_management
 
 启用成功后可以到控制台进行验证
 
-![image-20200229213135840](/assets/rabbit/image-20200229213135840.png)
+![image-20200229213135840](./assets/rabbit/image-20200229213135840.png)
 
 通过federation的配置来进行数据通道搭建
 
@@ -764,47 +760,47 @@ rabbitmq-plugins enable rabbitmq_federation_management
 
 **2、**在下游节点建立federation upstream规则和上游节点进行数据同步
 
-![image-20200229214139399](/assets/rabbit/image-20200229214139399.png)
+![image-20200229214139399](./assets/rabbit/image-20200229214139399.png)
 
 **3、**进入下游节点的federation status没有任何数据，需要建立策略来保证通道连通
 
 **4、**进入下游节点的Policy菜单，Pattern是个正则表达式，这里表示以down开头的exchange和queue都匹配
 
-![image-20200229214545891](/assets/rabbit/image-20200229214545891.png)
+![image-20200229214545891](./assets/rabbit/image-20200229214545891.png)
 
 **5、**这个时候看exchange和queue，规则就应用上了
 
-![image-20200229214757340](/assets/rabbit/image-20200229214757340.png)
+![image-20200229214757340](./assets/rabbit/image-20200229214757340.png)
 
 **6、**这个时候去federation status看，发现上游连接已经连接上了
 
-![image-20200229214917785](/assets/rabbit/image-20200229214917785.png)
+![image-20200229214917785](./assets/rabbit/image-20200229214917785.png)
 
 **7、**这个时候我们先去看上游的overview
 
-![image-20200229215020059](/assets/rabbit/image-20200229215020059.png)
+![image-20200229215020059](./assets/rabbit/image-20200229215020059.png)
 
 **8、**再看上游的exchange和queue就已经根据下游配置的upstream和policy规则将exchange和queue创建好了
 
-![image-20200229215327744](/assets/rabbit/image-20200229215327744.png)
+![image-20200229215327744](./assets/rabbit/image-20200229215327744.png)
 
-![image-20200229215338043](/assets/rabbit/image-20200229215338043.png)
+![image-20200229215338043](./assets/rabbit/image-20200229215338043.png)
 
 灰色的这个重定向exchange不能发送消息，如果要发送则在down-exchange上进行发送
 
 **9、**我们在上游的down-exchange发送一条消息，进行测试
 
-![image-20200229215702634](/assets/rabbit/image-20200229215702634.png)
+![image-20200229215702634](./assets/rabbit/image-20200229215702634.png)
 
 可以在下游查看这条消息
 
-![image-20200229215848963](/assets/rabbit/image-20200229215848963.png)
+![image-20200229215848963](./assets/rabbit/image-20200229215848963.png)
 
 **10、**因为上游及节点只是一个中转，如果上游及诶单也要消息down-exchange里的消息怎么办？
 
 只需要在本地建立一个binding关系就好
 
-![image-20200229220508810](/assets/rabbit/image-20200229220508810.png)
+![image-20200229220508810](./assets/rabbit/image-20200229220508810.png)
 
 ## 13. 上下游数据的消费是否互相影响
 
@@ -834,21 +830,21 @@ rabbitmq-plugins enable rabbitmq_delayed_message_exchange
 
 应用完毕后看是否加载成功，去控制台看add exchange，是否有延迟交换机了
 
-![image-20200229223311221](/assets/rabbit/image-20200229223311221.png)
+![image-20200229223311221](./assets/rabbit/image-20200229223311221.png)
 
 **注意：如果是集群需要所有机器都加载这个插件**
 
 #### 14.2.2. 创建延时交换机
 
-![image-20200229223524646](/assets/rabbit/image-20200229223524646.png)
+![image-20200229223524646](./assets/rabbit/image-20200229223524646.png)
 
 出现的提示意思是需要你通过arguments来指定延迟交换机的type匹配类型
 
-![image-20200229223819932](/assets/rabbit/image-20200229223819932.png)
+![image-20200229223819932](./assets/rabbit/image-20200229223819932.png)
 
 #### 14.2.3. 创建延时消息
 
-![image-20200229224716490](/assets/rabbit/image-20200229224716490.png)
+![image-20200229224716490](./assets/rabbit/image-20200229224716490.png)
 
 20秒后数据是能进入队列的，为什么提示not routed？
 
@@ -969,7 +965,7 @@ public class OrderSender {
 
 **可靠性方案流程设计图**
 
-![image-20200301201835476](/assets/rabbit/image-20200301201835476.png)
+![image-20200301201835476](./assets/rabbit/image-20200301201835476.png)
 
 0、一开始要有一个业务DB和MQDB（记录你消息体内容和消息状态的数据库，你自己创建的），前期如果系统规模比较小，就可以合并，MQ记录只是数据库中的一张表
 
@@ -1002,7 +998,7 @@ public class OrderSender {
 
 ## 19. 可靠性方案二：消息延迟投递，二次确认保证可靠投递
 
-![image-20200301211018670](/assets/rabbit/image-20200301211018670.png)
+![image-20200301211018670](./assets/rabbit/image-20200301211018670.png)
 
 **方案二和方案一的核心区别在于：有消息的上下游了**
 

@@ -1,11 +1,3 @@
----
-layout: post
-title: "kafka消息队列应用实战"
-categories: misc
----
-
-
-
 
 
 # kafka消息队列应用实战
@@ -28,7 +20,7 @@ kafka的整体架构非常简单，是一种显示分布式架构，数据是从
 
 整个集群是通过zookeeper进行节点的发现和注册，kafka节点间进行数据的复制备份
 
-![image-20200304202259312](/assets/kafka/image-20200304202259312.png)
+![image-20200304202259312](./assets/kafka/image-20200304202259312.png)
 
 - 基本概念：
   - Topic：是消息的一个分类，你可以理解为他就是不同的队列，kafka是以topic进行消费分类的
@@ -44,7 +36,7 @@ kafka的整体架构非常简单，是一种显示分布式架构，数据是从
   - consumer是进行数据消费的，一个partition只能同时被一个consumer group中的消费者消费，这就可以提升消费能力
   - 在v0.9版本之前消费的offset是放在zookeeper中，后面放在自己的磁盘上了
 
-![image-20200304204634894](/assets/kafka/image-20200304204634894.png)
+![image-20200304204634894](./assets/kafka/image-20200304204634894.png)
 
 ## 3. kafka的内部设计特点
 
@@ -200,7 +192,7 @@ __consumer_offsets-12      __consumer_offsets-26  __consumer_offsets-4   __consu
 00000000000000000000.log    # 实际保存消息数据的
 ```
 
-![image-20200304224223642](/assets/kafka/image-20200304224223642.png)
+![image-20200304224223642](./assets/kafka/image-20200304224223642.png)
 
 由于生产者生产数据的时候是会不断将数据追加到log文件的末尾，为了防止文件过大，数据定位的效率低下，kafka采用了分片和索引机制，将每个partition分为了多个segment，每个segment对应了两个文件index文件和log文件，这些文件都在一个文件夹下
 
@@ -303,7 +295,7 @@ producer有一个重试机制，如果数据没有接收到ACK的情况下，重
 
 场景分析：如果有一个leader，两个follower，当leader宕机了
 
-![image-20200307204035062](/assets/kafka/image-20200307204035062.png)
+![image-20200307204035062](./assets/kafka/image-20200307204035062.png)
 
 LEO（Log End Offset）：每个副本最后一个offset
 
@@ -349,7 +341,7 @@ kafka的数据可以有很多的partition
 
 kafka的producer发送消息采用的是异步发送模式，一个main一个sender还有一个线程共享变量(RecordAccumulator)
 
-![image-20200307213143756](/assets/kafka/image-20200307213143756.png)
+![image-20200307213143756](./assets/kafka/image-20200307213143756.png)
 
 batch.size : 数据积累到多大以后，sender才会发送
 
@@ -380,7 +372,7 @@ kafka有三种分配策略：range（范围模式，默认的），roundrobin（
 
   - n=分区数/消费者数量，m=分区数%消费者数量，第一个消费者分配n+m个分区，后面的分配n个分区
 
-    ![image-20200307220144177](/assets/kafka/image-20200307220144177.png)
+    ![image-20200307220144177](./assets/kafka/image-20200307220144177.png)
 
 ```shell
 # 例1，假设消费者组有两个消费者c0，c1，都订阅了t0和t1，每个topic都有4个分区
@@ -627,7 +619,7 @@ CURRENT-OFFSET + LAG = LOG-END-OFFSET
 
 ## 13. 程序中指定分区和key的读写方式实现
 
-![image-20200308213838580](/assets/kafka/image-20200308213838580.png)
+![image-20200308213838580](./assets/kafka/image-20200308213838580.png)
 
 ## 14. 在程序中consumer如何重新消费
 
@@ -727,9 +719,9 @@ bin/ke.sh stats
 http://39.100.39.20:8048/ke
 ```
 
-## 1. 大数据日志平台服务搭建设计![image-20200309000712571](/assets/kafka/image-20200309000712571.png)
+## 1. 大数据日志平台服务搭建设计![image-20200309000712571](./assets/kafka/image-20200309000712571.png)
 
-![image-20200309000819222](/assets/kafka/image-20200309000819222.png)
+![image-20200309000819222](./assets/kafka/image-20200309000819222.png)
 
 收集日志要注意的是
 
